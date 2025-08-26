@@ -1,0 +1,64 @@
+<style>
+    @page {
+        size: A4;
+        margin: 0;
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        font-family: system-ui, sans-serif;
+        font-size: 14px;
+    }
+
+    .page {
+        border: 1px solid black;
+        width: 21cm;
+        min-height: 29.7cm;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        padding-top: 1.4cm;
+        padding-bottom: 1.4cm;
+        padding-left: 0.7cm;
+        padding-right: 0.7cm;
+    }
+
+    .address {
+        padding: 10px;
+        padding-top: 20px;
+        padding-left: 30px;
+        height: 3.7cm;
+        width: 6.3cm;
+    }
+
+    @media print {
+        .page {
+            margin: 0;
+        }
+    }
+</style>
+
+{% for payment in payments %}
+
+{% if loop.index % 21 == 1 %}
+<div class="page">
+{% endif %}
+
+<div class="address">
+    {{ payment['Shipping Name']}}<br>
+    {{ payment['Shipping Address Line1']}}{% if payment['Shipping Address Line2'] %}, {{ payment['Shipping Address Line2']}}<br>
+    {% else %}
+        <br>
+    {% endif %}
+    {{ payment['Shipping Address City']}}<br>
+    {% if payment['Shipping Address State'] %}
+        {{ payment['Shipping Address State']}}<br>
+    {% endif %}
+    {{ payment['Shipping Address Postal Code']}}{% if payment['Shipping Address Country'] and payment['Shipping Address Country'] !== 'GB' %}, {{ payment['Shipping Address Country']}}{% endif %}
+</div>
+
+{% if loop.index % 21 == 0 %}
+</div>
+{% endif %}
+
+{% endfor %}
